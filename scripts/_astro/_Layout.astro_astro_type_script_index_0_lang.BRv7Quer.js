@@ -234,7 +234,7 @@
     };
   });
 
-  // Mobile sticky CSS + GSAP ScrollTrigger scrubbed transitions across Men's -> Kids' -> Kurta
+  // Mobile pinned GSAP ScrollTrigger storytelling (matches desktop scroll experience cleanly)
   mm.add('(max-width: 720px)', () => {
     const mDefault = models.get('default');
     const mMens = models.get('mens');
@@ -248,22 +248,22 @@
 
     gsapLib.set([mMens, mMens2, mKids, mKurta].filter(Boolean), {
       autoAlpha: 0,
-      rotateY: 44,
-      x: 22,
-      scale: 0.95,
+      rotateY: 46,
+      x: 20,
+      scale: 0.96,
     });
     gsapLib.set(mDefault, { autoAlpha: 1, rotateY: 0, x: 0, scale: 1 });
     gsapLib.set(wGent, { autoAlpha: 1, y: 0, scale: 1 });
-    gsapLib.set([wKids, wKurta].filter(Boolean), { autoAlpha: 0, y: 18, scale: 0.92 });
+    gsapLib.set([wKids, wKurta].filter(Boolean), { autoAlpha: 0, y: 16, scale: 0.92 });
 
     let mobileIntro;
     if (mascot) {
-      gsapLib.set(mascot, { autoAlpha: 0, x: -36, rotate: -6, scale: 0.88 });
+      gsapLib.set(mascot, { autoAlpha: 0, x: -32, rotate: -6, scale: 0.88 });
       mobileIntro = gsapLib.timeline({ delay: 0.15 });
       mobileIntro
-        .to(mascot, { autoAlpha: 0.92, x: 0, rotate: 0, scale: 1, duration: 0.65, ease: 'power3.out' })
-        .to(mascot, { rotate: 6, duration: 0.35, ease: 'sine.inOut' })
-        .to(mascot, { rotate: 0, scale: 0.88, duration: 0.4, ease: 'power2.out' });
+        .to(mascot, { autoAlpha: 0.92, x: 0, rotate: 0, scale: 1, duration: 0.6, ease: 'power3.out' })
+        .to(mascot, { rotate: 6, duration: 0.3, ease: 'sine.inOut' })
+        .to(mascot, { rotate: 0, scale: 0.88, duration: 0.35, ease: 'power2.out' });
     }
 
     let lastMobileCard = null;
@@ -280,100 +280,90 @@
       }
     }
 
-    let stMobile;
     const mtl = gsapLib.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: scrolly,
+        trigger: hero,
         start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.45,
+        end: () => '+=' + Math.round(Math.max(1350, hero.offsetHeight * 2.0)),
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1,
+        refreshPriority: 1,
+        scrub: 0.55,
         invalidateOnRefresh: true,
         onUpdate(self) {
           const p = self.progress;
           if (p < 0.12) syncMobileCard(null);
-          else if (p < 0.48) syncMobileCard('mens');
-          else if (p < 0.74) syncMobileCard('kids');
+          else if (p < 0.46) syncMobileCard('mens');
+          else if (p < 0.72) syncMobileCard('kids');
           else syncMobileCard('kurta');
-        },
-        onRefresh(self) {
-          stMobile = self;
         },
       },
     });
-    stMobile = mtl.scrollTrigger;
 
-    // Stage 1A: Knit -> Men's Shirt 1 (Ivory)
-    mtl.to(mDefault, { rotateY: -46, x: -20, scale: 0.95, autoAlpha: 0, duration: 1.0, ease: 'power2.inOut' }, 1.1);
+    // Stage 1A (p ~0.12 - 0.30): Default Knit -> Men's Shirt 1 (Ivory Linen)
+    mtl.to(mDefault, { rotateY: -48, x: -18, scale: 0.95, autoAlpha: 0, duration: 1.1, ease: 'power2.inOut' }, 1.1);
     mtl.fromTo(
       mMens,
-      { rotateY: 46, x: 20, scale: 0.95, autoAlpha: 0 },
-      { rotateY: 0, x: 0, scale: 1, autoAlpha: 1, duration: 1.0, ease: 'power2.out' },
+      { rotateY: 48, x: 18, scale: 0.95, autoAlpha: 0 },
+      { rotateY: 0, x: 0, scale: 1, autoAlpha: 1, duration: 1.1, ease: 'power2.out' },
       1.35
     );
     if (mascot) {
-      mtl.to(mascot, { x: 10, rotate: 4, opacity: 0.75, duration: 0.9 }, 1.2);
+      mtl.to(mascot, { x: 12, rotate: 4, opacity: 0.78, duration: 1.0 }, 1.2);
     }
 
-    // Stage 1B: Men's Shirt 1 -> Men's Shirt 2 (Printed)
-    mtl.to(wGent, { y: -8, scale: 1.04, duration: 1.2 }, 2.7);
-    mtl.to(mMens, { rotateY: -46, x: -20, scale: 0.95, autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 2.8);
+    // Stage 1B (p ~0.29 - 0.46): Men's Shirt 1 -> Men's Shirt 2 (Printed Camp Collar)
+    mtl.to(wGent, { y: -6, scale: 1.03, duration: 1.2 }, 2.7);
+    mtl.to(mMens, { rotateY: -48, x: -18, scale: 0.95, autoAlpha: 0, duration: 1.0, ease: 'power2.inOut' }, 2.8);
     mtl.fromTo(
       mMens2,
-      { rotateY: 46, x: 20, scale: 0.95, autoAlpha: 0 },
-      { rotateY: 0, x: 0, scale: 1, autoAlpha: 1, duration: 0.95, ease: 'power2.out' },
+      { rotateY: 48, x: 18, scale: 0.95, autoAlpha: 0 },
+      { rotateY: 0, x: 0, scale: 1, autoAlpha: 1, duration: 1.0, ease: 'power2.out' },
       3.05
     );
 
-    // Stage 2: Men's -> Kids' Collection (KIDS + Child Model)
-    mtl.to(wGent, { autoAlpha: 0, y: -16, scale: 1.06, duration: 0.9, ease: 'power2.in' }, 4.6);
+    // Stage 2 (p ~0.46 - 0.72): Men's Collection -> Kids' Collection (KIDS + Child Model)
+    mtl.to(wGent, { autoAlpha: 0, y: -14, scale: 1.06, duration: 1.0, ease: 'power2.in' }, 4.6);
     mtl.fromTo(
       wKids,
-      { autoAlpha: 0, y: 18, scale: 0.92 },
-      { autoAlpha: 1, y: 0, scale: 1, duration: 1.0, ease: 'power2.out' },
+      { autoAlpha: 0, y: 16, scale: 0.92 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, ease: 'power2.out' },
       5.0
     );
-    mtl.to(mMens2, { rotateY: -46, x: -24, scale: 0.95, autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 4.7);
+    mtl.to(mMens2, { rotateY: -46, x: -20, scale: 0.95, autoAlpha: 0, duration: 1.0, ease: 'power2.inOut' }, 4.7);
     mtl.fromTo(
       mKids,
-      { rotateY: 42, x: 24, scale: 0.95, autoAlpha: 0 },
-      { rotateY: 0, x: 0, scale: 1, autoAlpha: 1, duration: 1.0, ease: 'power2.out' },
+      { rotateY: 44, x: 20, scale: 0.95, autoAlpha: 0 },
+      { rotateY: 0, x: 0, scale: 1, autoAlpha: 1, duration: 1.1, ease: 'power2.out' },
       5.0
     );
     if (mascot) {
-      mtl.to(mascot, { x: () => Math.max(0, hero.clientWidth - 68), rotate: -5, opacity: 0.92, duration: 1.1 }, 4.9);
+      mtl.to(mascot, { x: () => Math.max(0, hero.clientWidth - 66), rotate: -5, opacity: 0.92, duration: 1.1 }, 4.9);
     }
 
-    // Stage 3: Kids' -> Kurta Sets (KURTA + Kurta Model)
-    mtl.to(wKids, { autoAlpha: 0, y: -16, scale: 1.05, duration: 0.9, ease: 'power2.in' }, 7.0);
+    // Stage 3 (p ~0.72 - 0.95): Kids' Collection -> Kurta Sets (KURTA + Kurta Model)
+    mtl.to(wKids, { autoAlpha: 0, y: -14, scale: 1.05, duration: 1.0, ease: 'power2.in' }, 7.0);
     mtl.fromTo(
       wKurta,
-      { autoAlpha: 0, y: 18, scale: 0.92 },
-      { autoAlpha: 1, y: 0, scale: 1, duration: 1.0, ease: 'power2.out' },
+      { autoAlpha: 0, y: 16, scale: 0.92 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, ease: 'power2.out' },
       7.35
     );
-    mtl.to(mKids, { rotateY: -46, x: -24, scale: 0.95, autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 7.1);
+    mtl.to(mKids, { rotateY: -46, x: -20, scale: 0.95, autoAlpha: 0, duration: 1.0, ease: 'power2.inOut' }, 7.1);
     mtl.fromTo(
       mKurta,
-      { rotateY: 46, x: 24, scale: 0.95, autoAlpha: 0 },
-      { rotateY: 0, x: 0, scale: 1, autoAlpha: 1, duration: 1.0, ease: 'power2.out' },
+      { rotateY: 48, x: 20, scale: 0.95, autoAlpha: 0 },
+      { rotateY: 0, x: 0, scale: 1, autoAlpha: 1, duration: 1.1, ease: 'power2.out' },
       7.4
     );
     if (mascot) {
-      mtl.to(mascot, { x: () => Math.max(0, hero.clientWidth - 62), rotate: 4, opacity: 0.95, duration: 1.0 }, 7.5);
+      mtl.to(mascot, { x: () => Math.max(0, hero.clientWidth - 60), rotate: 4, opacity: 0.95, duration: 1.0 }, 7.5);
     }
 
-    mtl.to({}, { duration: 1.0 }, 9.0);
-
-    if (queryCol && stMobile) {
-      const targetProgress = queryCol === 'mens' ? 0.25 : queryCol === 'kids' ? 0.60 : queryCol === 'kurta' ? 0.88 : 0;
-      if (targetProgress > 0) {
-        requestAnimationFrame(() => {
-          ST.refresh();
-          window.scrollTo(0, stMobile.start + (stMobile.end - stMobile.start) * targetProgress);
-        });
-      }
-    }
+    // Short calm buffer before smoothly unpinning into the featured showcase section
+    mtl.to({}, { duration: 0.8 }, 9.2);
 
     return () => {
       if (mobileIntro) mobileIntro.kill();
