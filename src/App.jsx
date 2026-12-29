@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
 import Home from './pages/Home';
+import Collection from './pages/Collection';
+import ProductDetail from './pages/ProductDetail';
 import Contact from './pages/Contact';
 import Faqs from './pages/Faqs';
 import PrivacyPolicy from './pages/PrivacyPolicy';
@@ -27,6 +29,8 @@ export default function App() {
         <ScrollToTop />
         <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/collections/:collectionId" element={<Collection />} />
+        <Route path="/collections/:collectionId/:productSlug" element={<ProductDetail />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/pages/contact.html" element={<Contact />} />
         <Route path="/faqs" element={<Faqs />} />

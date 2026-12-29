@@ -1,11 +1,22 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 
 export default function Header() {
   const { savedCount, bagCount } = useStore();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 16);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="header">
+    <header className={isScrolled ? 'header is-scrolled' : 'header'}>
       <nav aria-label="Main navigation" className="primary-nav">
         <a href="/#featured-title">Shop</a>
       </nav>

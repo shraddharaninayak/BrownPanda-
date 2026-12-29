@@ -146,11 +146,11 @@ export default function BrandStory() {
           <figure className="bp-edit-frame bp-edit-frame--hero">
             <div className="bp-edit-media">
               <img
-                alt="Three models walking down architectural concrete steps in Brown Panda relaxed layers"
+                alt="Three Brown Panda models walking in a sunlit courtyard wearing Ivory Bloom, Forest Loom China Collar, and Floral Embroidered shirts"
                 decoding="async"
                 height="887"
                 loading="eager"
-                src="/images/_astro/street.PhMBAYk3_1A3hzT.webp"
+                src="/images/edit-in-motion.jpg"
                 width="1774"
               />
             </div>
@@ -166,11 +166,11 @@ export default function BrandStory() {
           >
             <div className="bp-edit-media">
               <img
-                alt="Model wearing an earthy taupe linen kurta set from Brown Panda"
+                alt="Model wearing the Indigo Loom China Collar striped shirt from Brown Panda"
                 decoding="async"
                 height="768"
                 loading="eager"
-                src="/images/kurta-sets.webp"
+                src={encodeURI('/images/Products/china-collar/Indigo Loom –China Collar/DSC5.png')}
                 width="512"
               />
             </div>
@@ -186,11 +186,11 @@ export default function BrandStory() {
           >
             <div className="bp-edit-media">
               <img
-                alt="Young model in an olive overshirt and white tee from Brown Panda Kids"
+                alt="Child model wearing the Little Bloom embroidered waistcoat set from Brown Panda Kids"
                 decoding="async"
                 height="768"
                 loading="eager"
-                src="/images/kids-collection.webp"
+                src={encodeURI('/images/Products/kids/Little Bloom – Waistcoat Set/DSC_0772.JPG.jpeg')}
                 width="512"
               />
             </div>
