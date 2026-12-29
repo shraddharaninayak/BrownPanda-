@@ -33,9 +33,9 @@ export default function Footer() {
             <img
               alt="Brown Panda"
               decoding="async"
-              height="479"
-              src="/images/brown-panda-logo-white.png"
-              width="557"
+              height="465"
+              src="/images/brown-panda-logo-mark.png"
+              width="636"
             />
           </Link>
           <p className="eyebrow">STAY CONNECTED WITH BROWN PANDA</p>

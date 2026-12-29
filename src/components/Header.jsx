@@ -23,9 +23,9 @@ export default function Header() {
       <Link aria-label="Brown Panda home" className="logo" to="/">
         <img
           alt="Brown Panda"
-          height="479"
-          src="/images/brown-panda-logo.png"
-          width="557"
+          height="465"
+          src="/images/brown-panda-logo-mark.png"
+          width="636"
         />
       </Link>
       <div className="header-tools">

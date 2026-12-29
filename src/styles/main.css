@@ -82,11 +82,43 @@
   touch-action: pan-x pan-y;
 }
 
-/* --- COMPACT HEADER / NAVBAR --- */
+/* --- COMPACT HEADER / NAVBAR (BROWN PANDA EARTHY PALETTE) --- */
+:root {
+  --brand-brown: #653922;
+  --brand-chocolate: #3e2418;
+}
+
 .header {
   padding: 0.28rem clamp(1rem, 3vw, 3.5rem);
   gap: 1.25rem;
   align-items: center;
+  background: var(--paper);
+  color: var(--brand-chocolate);
+  border-bottom: 1px solid rgba(101, 57, 34, 0.14);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.header .primary-nav a,
+.header .header-tools > a,
+.header .header-tools > button {
+  transition: color 0.2s ease;
+}
+
+.header .primary-nav a:hover,
+.header .primary-nav a[aria-current],
+.header .header-tools > a:hover,
+.header .header-tools > button:hover {
+  color: var(--brand-brown);
+}
+
+.header .bag-count {
+  background: var(--brand-brown);
+  color: var(--paper);
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 .site-home .header {
@@ -94,8 +126,9 @@
   top: 0;
   z-index: 40;
   background: transparent;
-  margin-bottom: -64px;
-  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  color: var(--paper);
+  border-bottom-color: transparent;
+  margin-bottom: -55px;
 }
 
 .site-home .header:not(.is-scrolled) .primary-nav a,
@@ -103,9 +136,61 @@
   text-shadow: 0 1px 10px rgba(44, 37, 35, 0.55);
 }
 
+.site-home .header:not(.is-scrolled) .primary-nav a:hover,
+.site-home .header:not(.is-scrolled) .header-tools > a:hover,
+.site-home .header:not(.is-scrolled) .header-tools > button:hover {
+  color: var(--stone);
+}
+
+.site-home .header:not(.is-scrolled) .bag-count {
+  background: var(--paper);
+  color: var(--brand-chocolate);
+}
+
 .site-home .header.is-scrolled {
-  background: var(--accent);
-  box-shadow: 0 6px 24px rgba(44, 37, 35, 0.24);
+  background: var(--paper);
+  color: var(--brand-chocolate);
+  border-bottom-color: rgba(101, 57, 34, 0.14);
+  box-shadow: 0 6px 24px rgba(62, 36, 24, 0.1);
+}
+
+.site-home .header.is-scrolled .logo img {
+  filter: none;
+}
+
+.site-home .header.is-scrolled .bag-count {
+  background: var(--brand-brown);
+  color: var(--paper);
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 1.75rem;
+}
+
+.footer-logo img {
+  width: 96px;
+  height: auto;
+  filter: none;
+}
+
+@media (width <= 720px) {
+  .footer-logo {
+    padding: 0;
+  }
+
+  .footer-logo img {
+    width: 80px;
+  }
+}
+
+.site-home .header.is-scrolled :focus-visible {
+  outline-color: var(--brand-brown);
 }
 
 .site-home .hero-mascot {
@@ -120,8 +205,9 @@
 }
 
 .logo img {
-  width: 64px;
+  width: 62px;
   height: auto;
+  transition: filter 0.35s ease;
 }
 
 .primary-nav a,
@@ -137,11 +223,11 @@
   }
 
   .site-home .header {
-    margin-bottom: -61px;
+    margin-bottom: -52px;
   }
 
   .logo img {
-    width: 60px;
+    width: 58px;
   }
 }
 
@@ -152,7 +238,7 @@
   }
 
   .site-home .header {
-    margin-bottom: -55px;
+    margin-bottom: -47px;
   }
 
   .site-home .hero-mascot {
@@ -160,7 +246,7 @@
   }
 
   .logo img {
-    width: 54px;
+    width: 52px;
   }
 
   .primary-nav a,
