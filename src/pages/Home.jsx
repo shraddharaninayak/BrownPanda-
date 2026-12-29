@@ -338,7 +338,7 @@ export default function Home() {
             const isOpen = openDropdown === collection.id;
             const displayedProducts =
               activeSlug === 'all'
-                ? collection.products.slice(0, 3)
+                ? collection.products
                 : collection.products.filter((product) => product.slug === activeSlug);
             const groupHeading =
               HOME_COLLECTION_HEADINGS[collection.id] || collection.shortTitle;

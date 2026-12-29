@@ -78,6 +78,10 @@
   z-index: 1;
 }
 
+.hero-collections {
+  touch-action: pan-x pan-y;
+}
+
 /* --- COMPACT HEADER / NAVBAR --- */
 .header {
   padding: 0.28rem clamp(1rem, 3vw, 3.5rem);
@@ -557,6 +561,17 @@
   gap: clamp(2.25rem, 4vw, 3.5rem);
 }
 
+.bp-compact-group {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (width > 720px) {
+  .bp-compact-grid .product-card:nth-child(n + 4) {
+    display: none;
+  }
+}
+
 .bp-compact-header {
   display: flex;
   flex-wrap: wrap;
@@ -716,16 +731,31 @@
 }
 
 @media (width <= 720px) {
+  .bp-compact-header {
+    align-items: flex-start;
+    gap: 0.65rem 1rem;
+  }
+
+  .bp-compact-title-wrap {
+    flex: 1 1 100%;
+  }
+
   .bp-compact-grid {
-    grid-template-columns: repeat(3, minmax(66vw, 1fr));
-    gap: 0.75rem;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.85rem;
+    width: calc(100% + 2rem);
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
     scrollbar-width: none;
     margin-inline: -1rem;
-    padding-inline: 1rem;
-    padding-bottom: 0.25rem;
+    padding: 0.25rem 1rem 0.5rem;
   }
 
   .bp-compact-grid::-webkit-scrollbar {
@@ -733,7 +763,120 @@
   }
 
   .bp-compact-grid .product-card {
+    flex: 0 0 64vw;
+    min-width: 220px;
+    max-width: 270px;
+    flex-shrink: 0;
     scroll-snap-align: start;
+  }
+}
+
+/* --- WARDROBE RACK: NATURAL VERTICAL HANG & RAIL ALIGNMENT --- */
+.wardrobe-rail {
+  top: 12px;
+}
+
+.rack-item img {
+  transform: rotateY(0deg) translate3d(0, 0, 0) scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 721px) {
+  .rack-item:hover img {
+    transform: rotateY(0deg) translate3d(0, 2px, 16px) scale(1.05);
+  }
+}
+
+.rack-item:focus-visible img,
+.rack-item.is-active img {
+  transform: rotateY(0deg) translate3d(0, 2px, 16px) scale(1.05);
+}
+
+/* --- MOBILE CTA BANNER: SHOW ALL THREE MODELS CLEARLY --- */
+@media (width <= 720px) {
+  .site {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .hero {
+    height: 100svh;
+  }
+
+  .hero-collections {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-y: auto;
+    touch-action: pan-x pan-y;
+  }
+
+  .bp-edit-section {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .wardrobe-rack,
+  .wardrobe-rail-wrap {
+    touch-action: pan-y;
+  }
+
+  .wardrobe-rail {
+    top: 9px;
+  }
+
+  .street-story {
+    min-height: 295px;
+    aspect-ratio: 6 / 5;
+    align-items: flex-end;
+    background: var(--ink);
+  }
+
+  .street-story > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center 18%;
+    z-index: -2;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .street-story::after {
+    display: block;
+    background: linear-gradient(
+      180deg,
+      rgba(44, 37, 35, 0) 36%,
+      rgba(44, 37, 35, 0.56) 66%,
+      rgba(44, 37, 35, 0.88) 100%
+    );
+  }
+
+  .street-story > div {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+    padding: 1.5rem 1.25rem;
+    background: transparent;
+  }
+
+  .street-story .eyebrow {
+    margin-bottom: 0.35rem;
+    font-size: 0.68rem;
+  }
+
+  .street-story h2 {
+    font-size: clamp(1.6rem, 6.4vw, 2.05rem);
+    line-height: 1.06;
+  }
+
+  .street-story .button {
+    margin-top: 0.85rem;
+    min-height: 40px;
+    padding: 0.55rem 1.25rem;
+    font-size: 0.8rem;
   }
 }
 
