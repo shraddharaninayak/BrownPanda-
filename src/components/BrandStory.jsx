@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -136,8 +137,8 @@ export default function BrandStory() {
           <div className="bp-edit-meta-col bp-edit-reveal-text">
             <p className="bp-edit-issue">CAMPAIGN · EVERYDAY WEAR</p>
             <p className="bp-edit-intro">
-              Cut for movement, quiet confidence, and the in-between hours—across menswear, kids’
-              essentials, and tailored kurtas.
+              Cut for movement, quiet confidence, and the in-between hours—across menswear and
+              kids’ everyday essentials.
             </p>
           </div>
         </header>
@@ -204,9 +205,9 @@ export default function BrandStory() {
             <p className="bp-edit-pullquote">
               Less noise. Better fabric. Silhouettes that hold their own.
             </p>
-            <a className="text-link bp-edit-link" href="#featured-title">
-              Explore the pieces ↓
-            </a>
+            <Link className="text-link bp-edit-link" to="/shop">
+              Explore the pieces →
+            </Link>
           </div>
         </div>
       </div>

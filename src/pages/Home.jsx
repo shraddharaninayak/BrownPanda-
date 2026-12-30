@@ -1,59 +1,89 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
+import BrandMarquee from '../components/BrandMarquee';
+import ShopByCategory from '../components/ShopByCategory';
+import AdultCollection from '../components/AdultCollection';
+import KidsCollection from '../components/KidsCollection';
 import BrandStory from '../components/BrandStory';
-import { useStore } from '../context/StoreContext';
-import { COLLECTIONS } from '../data/collections';
 
-const HERO_VIDEOS = [
-  encodeURI('/images/hero video/hero vdo.mp4'),
-  encodeURI('/images/hero video/hero vdo..mp4'),
+const HERO_SLIDES = [
+  {
+    id: 'ivory-bloom',
+    kicker: 'EMBROIDERED SHIRTS · IVORY BLOOM',
+    headline: 'Everyday, with a little detail.',
+    headlineLead: 'Everyday, with a',
+    headlineAccent: 'little detail.',
+    description: 'Pure cotton comfort with delicate floral embroidery.',
+    ctaLabel: 'Shop Ivory Bloom',
+    ctaTo: '/collections/embroidered-shirts/ivory-bloom',
+    secondaryLabel: 'Explore Collection',
+    secondaryTo: '/collections/embroidered-shirts',
+    image: '/images/hero-slides/slide-1-ivory-bloom.jpg',
+    alt: 'Model wearing the Brown Panda Ivory Bloom embroidered shirt in a sunlit sandstone courtyard',
+    mobilePosition: '68% 14%',
+  },
+  {
+    id: 'china-collar',
+    kicker: 'CHINA COLLAR COLLECTION',
+    headline: 'A timeless kind of ease.',
+    headlineLead: 'A timeless kind',
+    headlineAccent: 'of ease.',
+    description: 'Distinctive details, effortless everyday style.',
+    ctaLabel: 'Explore China Collar',
+    ctaTo: '/collections/china-collar',
+    secondaryLabel: 'Shop Rosewood Loom',
+    secondaryTo: '/collections/china-collar/rosewood-loom-china-collar',
+    image: '/images/hero-slides/slide-2-china-collar.jpg',
+    alt: 'Model wearing the Brown Panda Rosewood Loom China Collar shirt in an architectural stone courtyard',
+    mobilePosition: '70% 14%',
+  },
+  {
+    id: 'palm-breeze',
+    kicker: 'EMBROIDERED SHIRTS · PALM BREEZE',
+    headline: 'Made for slower days.',
+    headlineLead: 'Made for',
+    headlineAccent: 'slower days.',
+    description: 'Breathable cotton with subtle tropical detailing.',
+    ctaLabel: 'Shop Palm Breeze',
+    ctaTo: '/collections/embroidered-shirts/palm-breeze',
+    secondaryLabel: 'Explore Collection',
+    secondaryTo: '/collections/embroidered-shirts',
+    image: '/images/hero-slides/slide-3-palm-breeze.jpg',
+    alt: 'Model wearing the Brown Panda Palm Breeze embroidered shirt on a sunlit tropical veranda',
+    mobilePosition: '70% 14%',
+  },
+  {
+    id: 'golden-fish',
+    kicker: 'EMBROIDERED SHIRTS · GOLDEN FISH',
+    headline: 'Wear something unexpected.',
+    headlineLead: 'Wear something',
+    headlineAccent: 'unexpected.',
+    description: 'Artistic embroidery meets everyday comfort.',
+    ctaLabel: 'Discover the Shirt',
+    ctaTo: '/collections/embroidered-shirts/golden-fish',
+    secondaryLabel: 'Explore Collection',
+    secondaryTo: '/collections/embroidered-shirts',
+    image: '/images/hero-slides/slide-4-golden-fish.jpg',
+    alt: 'Model wearing the Brown Panda Golden Fish embroidered shirt in a warm terracotta courtyard',
+    mobilePosition: '70% 14%',
+  },
+  {
+    id: 'kids-collection',
+    kicker: 'KIDS COLLECTION · LITTLE VILLAGE',
+    headline: 'Little styles, big personalities.',
+    headlineLead: 'Little styles, big',
+    headlineAccent: 'personalities.',
+    description: 'Comfortable cotton made for little adventures.',
+    ctaLabel: 'Explore Kids',
+    ctaTo: '/collections/kids',
+    secondaryLabel: 'Shop Little Village',
+    secondaryTo: '/collections/kids/little-village-kids-shirt',
+    image: '/images/hero-slides/slide-5-kids-collection.jpg',
+    alt: 'Child model wearing the Brown Panda Little Village kids shirt in a sunlit garden courtyard',
+    mobilePosition: '70% 16%',
+  },
 ];
-
-const HOME_COLLECTION_HEADINGS = {
-  'embroidered-shirts': 'EMBROIDERED SHIRTS',
-  'china-collar': 'CHINA COLLAR',
-  kids: 'KIDS COLLECTION',
-};
-
-const COLLECTION_STYLE_OPTIONS = {
-  'embroidered-shirts': [
-    { slug: 'ivory-bloom', label: 'Ivory Bloom' },
-    { slug: 'giraffe', label: 'Giraffe' },
-    { slug: 'floral-embroidered', label: 'Floral Embroidered' },
-    { slug: 'lavender-bloom', label: 'Lavender Bloom' },
-    { slug: 'tortoise-tale-kids-shirt', label: 'Tortoise Tale' },
-    { slug: 'ocean-ink', label: 'Ocean Ink' },
-    { slug: 'horse-ride', label: 'Horse Ride' },
-    { slug: 'golden-fish', label: 'Golden Fish' },
-    { slug: 'olive-botanical', label: 'Olive Botanical' },
-    { slug: 'palm-breeze', label: 'Palm Breeze' },
-    { slug: 'golden-sun', label: 'Golden Sun' },
-    { slug: 'meadow-bloom', label: 'Meadow Bloom' },
-    { slug: 'botanical-breeze', label: 'Botanical Breeze' },
-    { slug: 'cactus-calm', label: 'Cactus Calm' },
-    { slug: 'wild-bloom', label: 'Wild Bloom' },
-  ],
-  'china-collar': [
-    { slug: 'forest-loom-china-collar', label: 'Forest Loom' },
-    { slug: 'rosewood-loom-china-collar', label: 'Rosewood Loom' },
-    { slug: 'sandstone-weave-china-collar', label: 'Sandstone Weave' },
-    { slug: 'indigo-loom-china-collar', label: 'Indigo Loom' },
-  ],
-  kids: [
-    { slug: 'little-princess-ball-gown', label: 'Little Princess' },
-    { slug: 'little-bloom-waistcoat-set', label: 'Little Bloom' },
-    { slug: 'little-ethnic-kids-set', label: 'Little Ethnic' },
-    { slug: 'little-ivory-cotton-kids-co-ord-set', label: 'Little Ivory' },
-    { slug: 'sandstone-weave-handloom-kids-co-ord-set', label: 'Sandstone Weave' },
-    { slug: 'little-indigo-handloom-kids-shirt', label: 'Little Indigo' },
-    { slug: 'little-village-kids-shirt', label: 'Little Village' },
-    { slug: 'little-garden-kids-shirt', label: 'Little Garden' },
-    { slug: 'wild-bloom-kids-shirt', label: 'Wild Bloom' },
-    { slug: 'little-hummingbird-kids-shirt', label: 'Little Hummingbird' },
-    { slug: 'tortoise-tale-kids-shirt', label: 'Tortoise Tale' },
-  ],
-};
 
 const RACK_ITEMS = [
   {
@@ -88,35 +118,43 @@ const RACK_ITEMS = [
 
 export default function Home() {
   const rackRef = useRef(null);
-  const videoRefs = useRef([]);
-  const switchingVideoRef = useRef(false);
-  const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+  const touchStartXRef = useRef(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isSliderPaused, setIsSliderPaused] = useState(false);
   const [activeRackIndex, setActiveRackIndex] = useState(null);
-  const [selectedStyles, setSelectedStyles] = useState({});
-  const [openDropdown, setOpenDropdown] = useState(null);
-  const { savedIds, toggleSave, addToBag } = useStore();
 
   useEffect(() => {
-    const firstVideo = videoRefs.current[0];
-    if (firstVideo) {
-      firstVideo.currentTime = 0;
-      firstVideo.play().catch(() => {});
-    }
-  }, []);
+    if (isSliderPaused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [isSliderPaused]);
 
-  const switchToNextVideo = (currentIdx) => {
-    if (switchingVideoRef.current) return;
-    switchingVideoRef.current = true;
-    const nextIdx = (currentIdx + 1) % HERO_VIDEOS.length;
-    const nextVideo = videoRefs.current[nextIdx];
-    if (nextVideo) {
-      nextVideo.currentTime = 0;
-      nextVideo.play().catch(() => {});
+  const handlePrevSlide = () => {
+    setActiveSlide((prev) => (prev === 0 ? HERO_SLIDES.length - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+
+  const handleHeroTouchStart = (event) => {
+    touchStartXRef.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleHeroTouchEnd = (event) => {
+    if (touchStartXRef.current === null) return;
+    const endX = event.changedTouches[0]?.clientX ?? touchStartXRef.current;
+    const deltaX = endX - touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (Math.abs(deltaX) < 45) return;
+    if (deltaX < 0) {
+      handleNextSlide();
+    } else {
+      handlePrevSlide();
     }
-    setActiveVideoIndex(nextIdx);
-    setTimeout(() => {
-      switchingVideoRef.current = false;
-    }, 500);
   };
 
   useEffect(() => {
@@ -124,20 +162,10 @@ export default function Home() {
       if (rackRef.current && !rackRef.current.contains(event.target)) {
         setActiveRackIndex(null);
       }
-      if (!event.target.closest('[data-style-dropdown]')) {
-        setOpenDropdown(null);
-      }
-    };
-    const handleEscape = (event) => {
-      if (event.key === 'Escape') {
-        setOpenDropdown(null);
-      }
     };
     document.addEventListener('click', handleOutsideClick);
-    document.addEventListener('keydown', handleEscape);
     return () => {
       document.removeEventListener('click', handleOutsideClick);
-      document.removeEventListener('keydown', handleEscape);
     };
   }, []);
 
@@ -150,342 +178,140 @@ export default function Home() {
     setActiveRackIndex((prev) => (prev === index ? null : index));
   };
 
-  const handleHeroCollectionClick = (event) => {
-    event.preventDefault();
-    const target = document.getElementById('featured-title');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <Layout
       isHome
-      title="Brown Panda | Men’s, Kids’ & Kurta Everyday Fashion"
+      title="Brown Panda | Men’s & Kids’ Everyday Fashion"
       description="Brown Panda brings together effortless everyday fashion, thoughtful styles and comfortable clothing for men and kids."
     >
+      <BrandMarquee />
       <div className="hero-scrolly" data-hero-scrolly="">
-        <section aria-labelledby="home-title" className="hero">
-          <div aria-hidden="true" className="hero-video-stage">
-            {HERO_VIDEOS.map((src, idx) => (
-              <video
-                key={src}
-                ref={(el) => {
-                  videoRefs.current[idx] = el;
-                }}
-                autoPlay={idx === 0}
-                className={`hero-video${activeVideoIndex === idx ? ' is-active' : ''}`}
-                muted
-                onEnded={() => {
-                  if (activeVideoIndex === idx) {
-                    switchToNextVideo(idx);
-                  }
-                }}
-                onTimeUpdate={(e) => {
-                  if (activeVideoIndex !== idx) return;
-                  const video = e.currentTarget;
-                  if (video.duration && video.duration - video.currentTime <= 0.35) {
-                    switchToNextVideo(idx);
-                  }
-                }}
-                playsInline
-                preload="auto"
-                src={src}
+        <section
+          aria-label="Featured Brown Panda campaigns"
+          aria-roledescription="carousel"
+          className="hero hero-slider"
+          onBlurCapture={() => setIsSliderPaused(false)}
+          onFocusCapture={() => setIsSliderPaused(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowLeft') handlePrevSlide();
+            if (e.key === 'ArrowRight') handleNextSlide();
+          }}
+          onMouseEnter={() => setIsSliderPaused(true)}
+          onMouseLeave={() => setIsSliderPaused(false)}
+          onTouchEnd={handleHeroTouchEnd}
+          onTouchStart={handleHeroTouchStart}
+        >
+          <div className="hero-slides-track">
+            {HERO_SLIDES.map((slide, idx) => {
+              const isActive = idx === activeSlide;
+              return (
+                <article
+                  key={slide.id}
+                  aria-hidden={!isActive}
+                  aria-label={`${idx + 1} of ${HERO_SLIDES.length}: ${slide.headline}`}
+                  aria-roledescription="slide"
+                  className={`hero-slide hero-slide--${slide.id}${isActive ? ' is-active' : ''}`}
+                  style={{ '--hero-mobile-pos': slide.mobilePosition }}
+                >
+                  <div className="hero-slide-media">
+                    <img
+                      alt={slide.alt}
+                      className="hero-slide-img"
+                      decoding="async"
+                      fetchPriority={idx === 0 ? 'high' : 'low'}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      src={slide.image}
+                    />
+                  </div>
+
+                  <div className="hero-slide-content">
+                    <p className="hero-kicker">{slide.kicker}</p>
+                    <h2 className="hero-slide-title">
+                      {slide.headlineLead}{' '}
+                      <span className="hero-slide-title-accent">{slide.headlineAccent}</span>
+                    </h2>
+                    <p className="hero-slide-desc">{slide.description}</p>
+                    {isActive ? (
+                      <div className="hero-slide-actions">
+                        <Link className="button" to={slide.ctaTo}>
+                          {slide.ctaLabel}
+                        </Link>
+                        <Link className="hero-lookbook-link" to={slide.secondaryTo}>
+                          {slide.secondaryLabel}
+                        </Link>
+                      </div>
+                    ) : null}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <button
+            aria-label="Previous campaign slide"
+            className="hero-slider-arrow hero-slider-arrow--prev"
+            onClick={handlePrevSlide}
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="1.75"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <button
+            aria-label="Next campaign slide"
+            className="hero-slider-arrow hero-slider-arrow--next"
+            onClick={handleNextSlide}
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              fill="none"
+              height="20"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="1.75"
+              viewBox="0 0 24 24"
+              width="20"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+
+          <div aria-label="Choose a campaign slide" className="hero-slider-dots" role="tablist">
+            {HERO_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.id}
+                aria-label={`Slide ${idx + 1}: ${slide.headline}`}
+                aria-selected={idx === activeSlide}
+                className={`hero-slider-dot${idx === activeSlide ? ' is-active' : ''}`}
+                onClick={() => setActiveSlide(idx)}
+                role="tab"
+                type="button"
               />
             ))}
           </div>
-
-          <div className="hero-discover">
-            <a aria-label="Discover the everyday edit" className="hero-edit-preview" href="#featured-title">
-              <img
-                alt=""
-                decoding="async"
-                height="887"
-                loading="lazy"
-                sizes="90px"
-                src="/images/_astro/street.PhMBAYk3_1A3hzT.webp"
-                srcSet="/images/_astro/street.PhMBAYk3_8WrNc.webp 160w, /images/_astro/street.PhMBAYk3_CGVBq.webp 250w"
-                width="1774"
-              />
-              <span>THE EVERYDAY EDIT</span>
-            </a>
-            <p className="hero-edit-count">
-              Everyday style.
-              <br />
-              <span>Your way.</span>
-            </p>
-            <p className="hero-edit-note">Thoughtfully chosen styles for every little moment.</p>
-          </div>
-
-          <div className="hero-invitation">
-            <p className="hero-kicker">A little less ordinary.</p>
-            <h2 id="home-title">
-              Good clothes.
-              <br />
-              Room to be you.
-            </h2>
-            <p>Relaxed styles, versatile silhouettes, and everyday essentials made for you.</p>
-            <a className="button" href="#featured-title">
-              Shop the collection
-            </a>
-            <a className="hero-lookbook-link" href="#notes-title">
-              Explore the collection
-            </a>
-          </div>
-
-          <nav aria-label="Shop by collection" className="hero-collections">
-            <a
-              aria-pressed="false"
-              className="hero-collection"
-              data-collection-card="mens"
-              href="#featured-title"
-              onClick={handleHeroCollectionClick}
-            >
-              <img
-                alt=""
-                decoding="async"
-                height="768"
-                loading="lazy"
-                sizes="(max-width: 1100px) 85px, 115px"
-                src="/images/_astro/transit-coat.BfyiwODU_ZSKmQ5.webp"
-                srcSet="/images/_astro/transit-coat.BfyiwODU_2mJtH0.webp 160w, /images/_astro/transit-coat.BfyiwODU_toul0.webp 250w"
-                width="512"
-              />
-              <div>
-                <h2>
-                  Men’s<span>Collection</span>
-                </h2>
-                <p>Everyday essentials, effortless style.</p>
-              </div>
-              <span aria-hidden="true" className="hero-collection-plus">
-                +
-              </span>
-            </a>
-
-            <a
-              aria-pressed="false"
-              className="hero-collection"
-              data-collection-card="kids"
-              href="#featured-title"
-              onClick={handleHeroCollectionClick}
-            >
-              <img
-                alt=""
-                decoding="async"
-                height="768"
-                loading="lazy"
-                sizes="(max-width: 1100px) 85px, 115px"
-                src="/images/kids-collection.webp"
-                width="512"
-              />
-              <div>
-                <h2>
-                  Kids’<span>Collection</span>
-                </h2>
-                <p>Little styles, big personalities.</p>
-              </div>
-              <span aria-hidden="true" className="hero-collection-plus">
-                +
-              </span>
-            </a>
-
-            <Link
-              aria-pressed="false"
-              className="hero-collection"
-              data-collection-card="kurta"
-              to="/collections/china-collar"
-            >
-              <img
-                alt="Forest Loom – China Collar"
-                decoding="async"
-                height="768"
-                loading="lazy"
-                sizes="(max-width: 1100px) 85px, 115px"
-                src={encodeURI(
-                  '/images/Products/china-collar/Forest Loom – China Collar/G1.png'
-                )}
-                width="512"
-              />
-              <div>
-                <h2>
-                  China Collar<span>Collection</span>
-                </h2>
-                <p>Effortless style, distinctive details.</p>
-              </div>
-              <span aria-hidden="true" className="hero-collection-plus">
-                +
-              </span>
-            </Link>
-          </nav>
         </section>
       </div>
 
+      <ShopByCategory />
+
+      <AdultCollection />
+
+      <KidsCollection />
+
       <BrandStory />
-
-      <section aria-labelledby="featured-title" className="featured section">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">The pieces you’ll live in</p>
-            <h2 id="featured-title">SHOP BY COLLECTION</h2>
-          </div>
-        </div>
-
-        <div className="bp-compact-collections">
-          {COLLECTIONS.map((collection) => {
-            const activeSlug = selectedStyles[collection.id] || 'all';
-            const styleOptions = COLLECTION_STYLE_OPTIONS[collection.id] || [];
-            const activeOption = styleOptions.find((opt) => opt.slug === activeSlug);
-            const isOpen = openDropdown === collection.id;
-            const displayedProducts =
-              activeSlug === 'all'
-                ? collection.products
-                : collection.products.filter((product) => product.slug === activeSlug);
-            const groupHeading =
-              HOME_COLLECTION_HEADINGS[collection.id] || collection.shortTitle;
-
-            return (
-              <div key={collection.id} className="bp-compact-group">
-                <div className="bp-compact-header">
-                  <div className="bp-compact-title-wrap">
-                    <h3>{groupHeading}</h3>
-                    <span className="bp-compact-count">
-                      {collection.products.length} styles
-                    </span>
-                    <div className="bp-style-dropdown" data-style-dropdown="">
-                      <button
-                        aria-expanded={isOpen}
-                        aria-haspopup="listbox"
-                        className={`bp-style-trigger${activeSlug !== 'all' ? ' has-selection' : ''}`}
-                        onClick={() =>
-                          setOpenDropdown((prev) =>
-                            prev === collection.id ? null : collection.id
-                          )
-                        }
-                        type="button"
-                      >
-                        <span>
-                          {activeOption ? activeOption.label : 'SELECT STYLE'}
-                        </span>
-                        <span aria-hidden="true" className="bp-style-caret">
-                          ▾
-                        </span>
-                      </button>
-                      {isOpen ? (
-                        <ul
-                          aria-label={`${groupHeading} styles`}
-                          className="bp-style-menu"
-                          role="listbox"
-                        >
-                          <li role="option" aria-selected={activeSlug === 'all'}>
-                            <button
-                              className={`bp-style-option${activeSlug === 'all' ? ' is-selected' : ''}`}
-                              onClick={() => {
-                                setSelectedStyles((prev) => ({
-                                  ...prev,
-                                  [collection.id]: 'all',
-                                }));
-                                setOpenDropdown(null);
-                              }}
-                              type="button"
-                            >
-                              ALL STYLES
-                            </button>
-                          </li>
-                          {styleOptions.map((opt) => {
-                            const isSelected = activeSlug === opt.slug;
-                            return (
-                              <li
-                                key={opt.slug}
-                                role="option"
-                                aria-selected={isSelected}
-                              >
-                                <button
-                                  className={`bp-style-option${isSelected ? ' is-selected' : ''}`}
-                                  onClick={() => {
-                                    setSelectedStyles((prev) => ({
-                                      ...prev,
-                                      [collection.id]: opt.slug,
-                                    }));
-                                    setOpenDropdown(null);
-                                  }}
-                                  type="button"
-                                >
-                                  {opt.label}
-                                </button>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      ) : null}
-                    </div>
-                  </div>
-                  <Link className="bp-view-all" to={collection.path}>
-                    VIEW ALL
-                  </Link>
-                </div>
-
-                <div className="bp-compact-grid">
-                  {displayedProducts.map((product) => {
-                    const isSaved = savedIds.includes(product.id);
-                    const productUrl = `/collections/${product.collectionId}/${product.slug}`;
-                    return (
-                      <article
-                        key={product.id}
-                        className="product-card"
-                        data-category={product.categoryLabel}
-                        data-product-card={product.id}
-                      >
-                        <div className="product-picture">
-                          <span className="product-tag">{product.categoryLabel}</span>
-                          <Link aria-label={`View ${product.name}`} to={productUrl}>
-                            <img
-                              alt={product.name}
-                              decoding="async"
-                              height="1200"
-                              loading="lazy"
-                              src={product.primaryImage}
-                              width="800"
-                            />
-                          </Link>
-                          <button
-                            aria-label={
-                              isSaved
-                                ? `Remove ${product.name} from saved`
-                                : `Save ${product.name}`
-                            }
-                            aria-pressed={isSaved}
-                            className="save-button"
-                            data-save={product.id}
-                            onClick={() => toggleSave(product.id, product.name)}
-                            type="button"
-                          >
-                            <span aria-hidden="true">{isSaved ? '♥' : '♡'}</span>
-                          </button>
-                          <button
-                            className="quick-add"
-                            data-quick-add={product.id}
-                            onClick={() => addToBag(product.name)}
-                            type="button"
-                          >
-                            Quick add +
-                          </button>
-                        </div>
-                        <div className="product-caption">
-                          <div>
-                            <Link to={productUrl}>{product.name}</Link>
-                            <p>{product.categoryLabel}</p>
-                          </div>
-                          <span className="product-price">{product.price}</span>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
 
       <section aria-labelledby="campaign-title" className="campaign">
         <img
@@ -508,9 +334,9 @@ export default function Home() {
             <br />
             Clothes that leave room for you.
           </p>
-          <a className="button" href="#notes-title">
-            Explore off-duty
-          </a>
+          <Link className="button" to="/collections/china-collar">
+            Explore China Collar
+          </Link>
         </div>
       </section>
 
@@ -520,11 +346,9 @@ export default function Home() {
           <div className="wardrobe-track">
             <div className="wardrobe-set">
               {RACK_ITEMS.map((item, idx) => (
-                <a
+                <div
                   key={item.src}
-                  aria-label={item.label}
                   className={`rack-item${activeRackIndex === idx ? ' is-active' : ''}`}
-                  aria-disabled="true"
                   onClick={(e) => handleRackItemClick(e, idx)}
                 >
                   <img
@@ -535,7 +359,7 @@ export default function Home() {
                     src={item.src}
                     width="560"
                   />
-                </a>
+                </div>
               ))}
             </div>
             <div className="wardrobe-set" aria-hidden="true">
@@ -549,7 +373,7 @@ export default function Home() {
                     alt=""
                     decoding="async"
                     height="720"
-                    loading="eager"
+                    loading="lazy"
                     src={item.src}
                     width="560"
                   />
@@ -579,9 +403,9 @@ export default function Home() {
             <br />
             way back.
           </h2>
-          <a className="button light" href="#featured-title">
-            See the lookbook
-          </a>
+          <Link className="button light" to="/shop">
+            Shop All Styles
+          </Link>
         </div>
       </section>
     </Layout>

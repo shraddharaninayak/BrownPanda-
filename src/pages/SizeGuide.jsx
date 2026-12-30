@@ -4,7 +4,7 @@ export default function SizeGuide() {
   return (
     <Layout
       title="Size Guide | Brown Panda"
-      description="Detailed garment measurements for Brown Panda Men's Shirts, Kids' Wear, and Kurta Sets."
+      description="Detailed garment measurements for Brown Panda Men's Shirts and Kids' Wear."
     >
       <section className="bp-info-main">
         <div className="bp-info-wrap">
@@ -15,7 +15,7 @@ export default function SizeGuide() {
             body measurements below are in centimetres.
           </p>
           <div className="bp-info-section">
-            <h2>Men’s Collection (Shirts &amp; Kurtas)</h2>
+            <h2>Men’s Collection (Embroidered Shirts &amp; China Collar)</h2>
             <div className="table-scroll">
               <table>
                 <thead>
@@ -56,7 +56,7 @@ export default function SizeGuide() {
             </div>
           </div>
           <div className="bp-info-section">
-            <h2>Kids’ Collection (Boys’ Sets &amp; Kurta Sets)</h2>
+            <h2>Kids’ Collection (Shirts &amp; Sets)</h2>
             <div className="table-scroll">
               <table>
                 <thead>

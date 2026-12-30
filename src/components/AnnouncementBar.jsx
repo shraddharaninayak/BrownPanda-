@@ -5,9 +5,9 @@ export default function AnnouncementBar() {
     <div className="announcement">
       <span aria-hidden="true" className="announcement-spacer"></span>
       <p aria-live="polite" className="announcement-rotator">
-        <span className="announcement-msg">Save Min 50% on all orders and get free shipping</span>
+        <span className="announcement-msg">Complimentary pan-India shipping on all orders</span>
         <span className="announcement-msg">
-          10% off up to Rs 150! Use code: BUMPER10 | Min Order value Rs 1549
+          Pure cotton embroidered shirts, China collar &amp; kids wear
         </span>
       </p>
       <Link className="announcement-link" to="/shipping">

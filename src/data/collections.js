@@ -1,8 +1,24 @@
+import { PRODUCT_DETAILS } from './productDetails';
+
 function buildProductImages(collectionFolder, productFolder, files) {
   return files.map((file) =>
     encodeURI(`/images/Products/${collectionFolder}/${productFolder}/${file}`)
   );
 }
+
+const NON_SHIRT_KIDS_SLUGS = new Set([
+  'little-princess-ball-gown',
+  'little-bloom-waistcoat-set',
+  'little-ethnic-kids-set',
+  'little-ivory-cotton-kids-co-ord-set',
+  'sandstone-weave-handloom-kids-co-ord-set',
+]);
+
+const WHITE_BASE_SLUGS = new Set([
+  'little-ivory-cotton-kids-co-ord-set',
+  'little-bloom-waistcoat-set',
+  'little-princess-ball-gown',
+]);
 
 function createProduct(collectionFolder, slug, name, folderName, files) {
   const images = buildProductImages(collectionFolder, folderName, files);
@@ -11,6 +27,18 @@ function createProduct(collectionFolder, slug, name, folderName, files) {
     'china-collar': 'China Collar',
     kids: 'Kids',
   };
+  const details = PRODUCT_DETAILS[slug] || {};
+  const isKids = collectionFolder === 'kids';
+  const productType = isKids ? 'Kids' : 'Adults';
+  const isShirt = !isKids || !NON_SHIRT_KIDS_SLUGS.has(slug);
+  const color =
+    slug === 'forest-loom-china-collar'
+      ? 'Green'
+      : WHITE_BASE_SLUGS.has(slug)
+        ? 'White'
+        : 'Ivory / Off-White';
+  const sizes = isKids ? ['3–4 Yrs', '5–6 Yrs', '7–8 Yrs', '9–10 Yrs'] : ['S', 'M', 'L', 'XL'];
+
   return {
     id: `${collectionFolder}--${slug}`,
     slug,
@@ -18,7 +46,14 @@ function createProduct(collectionFolder, slug, name, folderName, files) {
     folderName,
     collectionId: collectionFolder,
     categoryLabel: categoryLabels[collectionFolder] || collectionFolder,
-    price: '₹999',
+    productType,
+    isShirt,
+    color,
+    sizes,
+    price: details.price || '₹999',
+    shortDescription: details.shortDescription || '',
+    description: details.description || '',
+    highlights: Array.isArray(details.highlights) ? details.highlights : [],
     images,
     primaryImage: images[0],
   };
@@ -178,18 +213,6 @@ export const COLLECTIONS = [
         'IMG_7457.JPG',
         'IMG_7458.JPG',
       ]),
-      createProduct(
-        'embroidered-shirts',
-        'tortoise-tale-kids-shirt',
-        'Tortoise Tale – Kids Shirt',
-        'Tortoise Tale – Kids Shirt',
-        [
-          'DSC_0735.JPG (2).jpeg',
-          'DSC_0740.JPG.jpeg',
-          'DSC_0741.JPG.jpeg',
-          'DSC_0743.JPG.jpeg',
-        ]
-      ),
       createProduct('embroidered-shirts', 'wild-bloom', 'Wild Bloom', 'Wild Bloom', [
         '144 (1).png',
         '144 (1) - Copy.png',
@@ -406,7 +429,68 @@ export const COLLECTION_FILTERS = [
   { id: 'kids', label: 'KIDS' },
 ];
 
+export function parseProductPrice(priceStr) {
+  const num = Number(String(priceStr || '').replace(/[^0-9.]/g, ''));
+  return Number.isFinite(num) && num > 0 ? num : 0;
+}
+
+export function sortAndFilterProducts(
+  products,
+  {
+    productType = 'all',
+    category = 'all',
+    size = 'all',
+    color = 'all',
+    priceRange = 'all',
+    sortBy = 'featured',
+  } = {}
+) {
+  const filtered = products.filter((product) => {
+    if (productType === 'adults' && product.productType !== 'Adults') return false;
+    if (productType === 'kids' && product.productType !== 'Kids') return false;
+    if (productType === 'shirts' && !product.isShirt) return false;
+    if (category !== 'all' && product.collectionId !== category) return false;
+    if (size !== 'all' && !(product.sizes || []).includes(size)) return false;
+    if (color !== 'all' && product.color !== color) return false;
+
+    const price = parseProductPrice(product.price);
+    if (priceRange === 'under-1000' && price >= 1000) return false;
+    if (priceRange === '1000-plus' && price < 1000) return false;
+    return true;
+  });
+
+  if (sortBy === 'price-asc') {
+    return [...filtered].sort((a, b) => parseProductPrice(a.price) - parseProductPrice(b.price));
+  }
+  if (sortBy === 'price-desc') {
+    return [...filtered].sort((a, b) => parseProductPrice(b.price) - parseProductPrice(a.price));
+  }
+  if (sortBy === 'name-asc') {
+    return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+  }
+  return filtered;
+}
+
 export function getCollectionById(collectionId) {
+  if (collectionId === 'adults') {
+    const embroidered = COLLECTIONS.find((col) => col.id === 'embroidered-shirts');
+    const chinaCollar = COLLECTIONS.find((col) => col.id === 'china-collar');
+    const products = [
+      ...(embroidered ? embroidered.products : []),
+      ...(chinaCollar ? chinaCollar.products : []),
+    ];
+    return {
+      id: 'adults',
+      title: 'ALL ADULT PRODUCTS',
+      shortTitle: 'All Adult Products',
+      eyebrow: 'Adults Collection',
+      buttonLabel: 'EXPLORE ADULTS',
+      path: '/collections/adults',
+      coverImage: embroidered?.coverImage || '',
+      coverAlt: 'Brown Panda Adult Collection',
+      products,
+    };
+  }
   return COLLECTIONS.find((col) => col.id === collectionId) || null;
 }
 

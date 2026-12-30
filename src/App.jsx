@@ -2,6 +2,12 @@ import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
 import Home from './pages/Home';
+import Shop from './pages/Shop';
+import Wishlist from './pages/Wishlist';
+import Bag from './pages/Bag';
+import Checkout from './pages/Checkout';
+import OrderConfirmation from './pages/OrderConfirmation';
+import TrackOrder from './pages/TrackOrder';
 import Collection from './pages/Collection';
 import ProductDetail from './pages/ProductDetail';
 import Contact from './pages/Contact';
@@ -29,6 +35,13 @@ export default function App() {
         <ScrollToTop />
         <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/wishlist" element={<Wishlist />} />
+        <Route path="/bag" element={<Bag />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order-confirmation" element={<OrderConfirmation />} />
+        <Route path="/track-order" element={<TrackOrder />} />
+        <Route path="/cart" element={<Navigate to="/bag" replace />} />
         <Route path="/collections/:collectionId" element={<Collection />} />
         <Route path="/collections/:collectionId/:productSlug" element={<ProductDetail />} />
         <Route path="/contact" element={<Contact />} />

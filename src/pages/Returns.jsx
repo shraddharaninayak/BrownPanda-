@@ -1,41 +1,54 @@
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
+import { BUSINESS_INFO } from '../data/businessInfo';
 
 export default function Returns() {
   return (
     <Layout
       title="Returns & Exchanges | Brown Panda"
-      description="14-day hassle-free returns and size exchanges for unworn Brown Panda clothing."
+      description="Returns and size exchange eligibility and pickup requests for unworn Brown Panda clothing."
     >
       <section className="bp-info-main">
         <div className="bp-info-wrap">
           <p className="eyebrow">HERE TO HELP</p>
           <h1>Returns &amp; Exchanges</h1>
           <p className="bp-info-lead">
-            Not quite your size? We offer straightforward 14-day returns and complimentary size
-            exchanges across India.
+            Not quite your size? {BUSINESS_INFO.brandName} ({BUSINESS_INFO.registeredBusiness})
+            offers straightforward returns and size exchanges across India for unworn garments.
           </p>
           <div className="bp-info-section">
             <h2>Eligibility</h2>
             <ul>
               <li>
                 Items must be unworn, unwashed, and returned with original Brown Panda tags and
-                packaging within 14 days of delivery.
+                packaging within the applicable return window (exact 7-day vs. 14-day window
+                pending final confirmation).
               </li>
               <li>
-                Size exchanges are dispatched as soon as your pickup is scanned by our courier
-                partner.
+                Size exchanges are processed once the returned garment passes quality inspection.
               </li>
               <li>
-                Refunds for prepaid orders are processed back to the original payment method within
-                5–7 business days after quality check.
+                Approved refunds for prepaid orders are issued back to the original payment method.
               </li>
             </ul>
           </div>
           <div className="bp-info-section">
-            <h2>Request a Pickup</h2>
+            <h2>Request a Return or Exchange</h2>
             <p>
-              Email your order ID to <strong>support@brownpanda.in</strong> or reach out via{' '}
+              Email your order number to{' '}
+              <a className="text-link" href={BUSINESS_INFO.emailHref}>
+                {BUSINESS_INFO.email}
+              </a>
+              , message us on{' '}
+              <a
+                className="text-link"
+                href={BUSINESS_INFO.whatsappHref}
+                rel="noreferrer"
+                target="_blank"
+              >
+                WhatsApp ({BUSINESS_INFO.phoneDisplay})
+              </a>
+              , or reach out via{' '}
               <Link className="text-link" to="/contact">
                 Contact Us
               </Link>

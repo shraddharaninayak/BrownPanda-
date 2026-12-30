@@ -1,41 +1,58 @@
+import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
+import { BUSINESS_INFO } from '../data/businessInfo';
 
 export default function Faqs() {
   return (
     <Layout
       title="FAQs | Brown Panda"
-      description="Frequently asked questions about Brown Panda sizing, fabrics, shipping, promo codes, and exchanges."
+      description="Frequently asked questions about Brown Panda fabrics, sizing, shipping, returns, and orders."
     >
       <section className="bp-info-main">
         <div className="bp-info-wrap bp-faq">
           <p className="eyebrow">HERE TO HELP</p>
           <h1>Frequently Asked Questions</h1>
           <p className="bp-info-lead">
-            Everything you need to know about Brown Panda fabrics, offers, shipping, and care.
+            Everything you need to know about Brown Panda fabrics, sizing, shipping, and care.
           </p>
           <details open>
-            <summary>How do I apply the BUMPER10 promo code?</summary>
-            <p>
-              Enter code <strong>BUMPER10</strong> in your bag or at checkout to get 10% off up to
-              ₹150 on orders with a minimum cart value of ₹1,549.
-            </p>
-          </details>
-          <details>
             <summary>Is shipping free across India?</summary>
             <p>Yes. All Brown Panda orders include complimentary standard shipping across India.</p>
           </details>
           <details>
-            <summary>How do I care for printed and linen shirts?</summary>
+            <summary>How do I care for embroidered and handloom cotton shirts?</summary>
             <p>
-              Machine wash cold on a gentle cycle with mild detergent or dry clean embroidered
-              kurtas. Dry in shade and warm iron inside out.
+              Gentle cold wash with mild detergent. Dry in shade and warm iron on reverse around
+              embroidery and handloom weaves.
             </p>
           </details>
           <details>
-            <summary>Can I exchange a size for my child or myself?</summary>
+            <summary>Can I return or exchange a size?</summary>
             <p>
-              Yes. Unworn pieces with original tags can be exchanged or returned within 14 days of
-              delivery.
+              Unworn pieces with original tags are eligible for returns or size exchanges. Please
+              review our{' '}
+              <Link className="text-link" to="/returns">
+                Returns &amp; Exchanges
+              </Link>{' '}
+              page or contact us for assistance.
+            </p>
+          </details>
+          <details>
+            <summary>How can I track my order or reach customer care?</summary>
+            <p>
+              Visit our{' '}
+              <Link className="text-link" to="/track-order">
+                Track Order
+              </Link>{' '}
+              page, email{' '}
+              <a className="text-link" href={BUSINESS_INFO.emailHref}>
+                {BUSINESS_INFO.email}
+              </a>
+              , or message us on WhatsApp at{' '}
+              <a className="text-link" href={BUSINESS_INFO.whatsappHref} rel="noreferrer" target="_blank">
+                {BUSINESS_INFO.phoneDisplay}
+              </a>
+              .
             </p>
           </details>
         </div>

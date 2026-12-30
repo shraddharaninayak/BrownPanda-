@@ -1,39 +1,52 @@
+import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
+import { BUSINESS_INFO } from '../data/businessInfo';
 
 export default function Shipping() {
   return (
     <Layout
       title="Shipping & Delivery | Brown Panda"
-      description="Pan-India shipping timelines, free delivery eligibility, and order dispatch details for Brown Panda."
+      description="Pan-India shipping, order dispatch, and delivery support details for Brown Panda by Kanak Enterprises."
     >
       <section className="bp-info-main">
         <div className="bp-info-wrap">
           <p className="eyebrow">HERE TO HELP</p>
           <h1>Shipping &amp; Delivery</h1>
           <p className="bp-info-lead">
-            Save Min 50% on all orders and enjoy complimentary shipping across India, packed
-            thoughtfully from our studio.
+            Complimentary shipping across India on all Brown Panda orders, packed thoughtfully by{' '}
+            {BUSINESS_INFO.registeredBusiness} from Nashik, Maharashtra.
           </p>
           <div className="bp-info-grid">
             <div className="bp-info-card">
-              <h2>Free Pan-India Shipping</h2>
+              <h2>Pan-India Shipping</h2>
               <p>
-                All Brown Panda orders ship with zero delivery fee across metro cities and
-                serviceable pin codes nationwide.
+                Standard shipping across India is complimentary on all orders. Delivery timelines
+                depend on courier serviceability at your PIN code.
               </p>
             </div>
             <div className="bp-info-card">
-              <h2>Dispatch &amp; Transit</h2>
+              <h2>Order Dispatch &amp; Tracking</h2>
               <p>
-                Orders ship within 24–48 hours (Monday–Saturday). Standard delivery takes 2–4
-                business days in metros and 4–6 days elsewhere.
+                Once your order is confirmed, tracking updates are shared via email or WhatsApp. You
+                can also check your order status on our{' '}
+                <Link className="text-link" to="/track-order">
+                  Track Order
+                </Link>{' '}
+                page.
               </p>
             </div>
             <div className="bp-info-card">
-              <h2>Current Offer</h2>
+              <h2>Delivery Support</h2>
               <p>
-                Get 10% off up to ₹150 using code <strong>BUMPER10</strong> on orders of ₹1,549 and
-                above.
+                Email:{' '}
+                <a className="text-link" href={BUSINESS_INFO.emailHref}>
+                  {BUSINESS_INFO.email}
+                </a>
+                <br />
+                WhatsApp / Phone:{' '}
+                <a className="text-link" href={BUSINESS_INFO.phoneHref}>
+                  {BUSINESS_INFO.phoneDisplay}
+                </a>
               </p>
             </div>
           </div>
