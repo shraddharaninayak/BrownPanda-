@@ -7,13 +7,13 @@ function InstagramIcon() {
     <svg
       aria-hidden="true"
       fill="none"
-      height="18"
+      height="17"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth="1.75"
+      strokeWidth="1.65"
       viewBox="0 0 24 24"
-      width="18"
+      width="17"
     >
       <rect height="20" rx="5" ry="5" width="20" x="2" y="2" />
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -27,13 +27,13 @@ function FacebookIcon() {
     <svg
       aria-hidden="true"
       fill="none"
-      height="18"
+      height="17"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth="1.75"
+      strokeWidth="1.65"
       viewBox="0 0 24 24"
-      width="18"
+      width="17"
     >
       <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
     </svg>
@@ -65,29 +65,26 @@ export default function Footer() {
   };
 
   return (
-    <footer className="footer">
-      <div className="footer-top">
-        <div className="footer-brand-col">
-          <Link aria-label="Brown Panda home" className="footer-logo" to="/">
+    <footer className="vy-footer">
+      <div className="vy-footer-top">
+        <div className="vy-footer-brand">
+          <Link aria-label="Brown Panda home" className="vy-footer-logo-link" to="/">
             <img
               alt="Brown Panda"
+              className="vy-footer-logo-img"
               decoding="async"
-              height="465"
-              src="/images/brown-panda-logo-mark.png"
-              width="636"
+              loading="lazy"
+              src="/images/brown-panda-logo-white.png"
             />
-            <span className="bp-logo-wordmark bp-logo-wordmark--footer">Brown Panda</span>
           </Link>
-          <p className="eyebrow">STAY CONNECTED WITH BROWN PANDA</p>
-          <h2>
-            Good things.
-            <br />
-            Straight to your inbox.
+          <p className="vy-footer-eyebrow">STAY CONNECTED WITH BROWN PANDA</p>
+          <h2 className="vy-footer-heading">
+            Good things, <em>straight to your inbox.</em>
           </h2>
-          <p className="footer-desc">
+          <p className="vy-footer-desc">
             Be the first to discover new collections, fresh styles and exclusive offers.
           </p>
-          <form className="newsletter" noValidate onSubmit={handleNewsletterSubmit}>
+          <form className="vy-newsletter" noValidate onSubmit={handleNewsletterSubmit}>
             <label className="sr-only" htmlFor="newsletter-email">
               Email address
             </label>
@@ -114,25 +111,18 @@ export default function Footer() {
               {status.message}
             </p>
           </form>
-          <p className="footer-brand-copy">
-            Brown Panda ({BUSINESS_INFO.registeredBusiness}) brings together effortless everyday
-            fashion, thoughtful styles and comfortable clothing for men and kids.
-          </p>
-          <p className="footer-brand-copy">
-            {BUSINESS_INFO.address}
+
+          <p className="vy-footer-meta">
+            Brown Panda ({BUSINESS_INFO.registeredBusiness}) · {BUSINESS_INFO.address}
             <br />
-            <a className="footer-contact-link" href={BUSINESS_INFO.emailHref}>
-              {BUSINESS_INFO.email}
-            </a>{' '}
-            <span aria-hidden="true">·</span>{' '}
-            <a className="footer-contact-link" href={BUSINESS_INFO.phoneHref}>
-              {BUSINESS_INFO.phoneDisplay}
-            </a>
+            <a href={BUSINESS_INFO.emailHref}>{BUSINESS_INFO.email}</a> ·{' '}
+            <a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phoneDisplay}</a>
           </p>
-          <div aria-label="Social media" className="footer-social">
+
+          <div aria-label="Social media" className="vy-footer-social">
             <a
               aria-label="Follow Brown Panda on Instagram (opens in a new tab)"
-              className="footer-social-link"
+              className="vy-social-btn"
               href={BUSINESS_INFO.instagramHref}
               rel="noopener noreferrer"
               target="_blank"
@@ -142,7 +132,7 @@ export default function Footer() {
             </a>
             <a
               aria-label="Follow Brown Panda on Facebook (opens in a new tab)"
-              className="footer-social-link"
+              className="vy-social-btn"
               href={BUSINESS_INFO.facebookHref}
               rel="noopener noreferrer"
               target="_blank"
@@ -153,7 +143,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Footer explore navigation">
+        <nav aria-label="Footer explore navigation" className="vy-footer-col">
           <h3>EXPLORE</h3>
           <Link to="/shop">Shop All</Link>
           <Link to="/collections/adults">Adults Collection</Link>
@@ -162,7 +152,7 @@ export default function Footer() {
           <Link to="/collections/kids">Kids Collection</Link>
         </nav>
 
-        <div className="footer-help">
+        <div className="vy-footer-col">
           <h3>HERE TO HELP</h3>
           <Link to="/track-order">Track Order</Link>
           <Link to="/contact">Contact Us</Link>
@@ -170,26 +160,21 @@ export default function Footer() {
           <Link to="/returns">Returns &amp; Exchanges</Link>
           <Link to="/size-guide">Size Guide</Link>
           <Link to="/faqs">FAQs</Link>
-          <a
-            href={BUSINESS_INFO.whatsappHref}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
+          <a href={BUSINESS_INFO.whatsappHref} rel="noopener noreferrer" target="_blank">
             WhatsApp Care
           </a>
         </div>
       </div>
 
-      <Link aria-label="Brown Panda home" className="footer-wordmark" to="/">
-        BROWN PANDA
-      </Link>
-
-      <div className="footer-bottom">
-        <span>© 2026 {BUSINESS_INFO.brandName} ({BUSINESS_INFO.registeredBusiness}). All rights reserved.</span>
-        <span className="footer-locale">India | INR (₹)</span>
-        <div className="footer-legal">
+      <div className="vy-footer-bottom">
+        <span>
+          © {new Date().getFullYear()} {BUSINESS_INFO.brandName} ({BUSINESS_INFO.registeredBusiness}
+          ). All rights reserved.
+        </span>
+        <span className="vy-footer-locale">India | INR (₹)</span>
+        <div className="vy-footer-legal">
           <Link to="/privacy-policy">Privacy Policy</Link>
-          <span aria-hidden="true">|</span>
+          <span aria-hidden="true">·</span>
           <Link to="/terms">Terms &amp; Conditions</Link>
         </div>
       </div>

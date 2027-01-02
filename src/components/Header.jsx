@@ -9,17 +9,17 @@ function MenuIcon() {
       aria-hidden="true"
       className="nav-svg-icon"
       fill="none"
-      height="20"
+      height="18"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth="1.65"
+      strokeWidth="1.6"
       viewBox="0 0 24 24"
-      width="20"
+      width="18"
     >
-      <line x1="4" x2="20" y1="7" y2="7" />
-      <line x1="4" x2="20" y1="12" y2="12" />
-      <line x1="4" x2="20" y1="17" y2="17" />
+      <line x1="3" x2="21" y1="7" y2="7" />
+      <line x1="3" x2="21" y1="12" y2="12" />
+      <line x1="3" x2="21" y1="17" y2="17" />
     </svg>
   );
 }
@@ -30,13 +30,13 @@ function SearchIcon() {
       aria-hidden="true"
       className="nav-svg-icon"
       fill="none"
-      height="19"
+      height="17"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth="1.65"
+      strokeWidth="1.6"
       viewBox="0 0 24 24"
-      width="19"
+      width="17"
     >
       <circle cx="11" cy="11" r="7" />
       <line x1="16.5" x2="21" y1="16.5" y2="21" />
@@ -44,19 +44,19 @@ function SearchIcon() {
   );
 }
 
-function WishlistIcon({ active = false }) {
+function HeartIcon({ filled = false }) {
   return (
     <svg
       aria-hidden="true"
-      className="nav-svg-icon"
-      fill={active ? 'currentColor' : 'none'}
-      height="19"
+      className="vy-heart-svg"
+      fill={filled ? 'currentColor' : 'none'}
+      height="14"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth="1.65"
+      strokeWidth="1.75"
       viewBox="0 0 24 24"
-      width="19"
+      width="14"
     >
       <path d="M12 20.5s-7-4.35-9.2-8.4C1.2 9.15 2.75 5.5 6.4 5.5c2.1 0 3.6 1.15 4.4 2.35.3.45.95.45 1.25 0 .8-1.2 2.3-2.35 4.4-2.35 3.65 0 5.2 3.65 3.6 6.6-2.2 4.05-9.2 8.4-9.2 8.4z" />
     </svg>
@@ -69,13 +69,13 @@ function BagIcon() {
       aria-hidden="true"
       className="nav-svg-icon"
       fill="none"
-      height="19"
+      height="18"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth="1.65"
+      strokeWidth="1.6"
       viewBox="0 0 24 24"
-      width="19"
+      width="18"
     >
       <path d="M6 8h12l1 12H5L6 8z" />
       <path d="M9 8V6a3 3 0 0 1 6 0v2" />
@@ -113,7 +113,7 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 16);
+      setIsScrolled(window.scrollY > 24);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -165,47 +165,53 @@ export default function Header() {
     ).slice(0, 12);
   }, [searchQuery]);
 
-  const isShopActive = pathname === '/shop' || pathname.startsWith('/collections');
+  const isShopActive = pathname === '/shop';
+  const isAdultsActive =
+    pathname === '/collections/adults' ||
+    pathname === '/collections/embroidered-shirts' ||
+    pathname === '/collections/china-collar';
+  const isKidsActive = pathname === '/collections/kids';
 
   return (
     <>
-      <header className={isScrolled ? 'header is-scrolled' : 'header'}>
-        <div className="header-left">
+      <header className={`vy-header${isScrolled ? ' is-scrolled' : ''}`}>
+        <div className="vy-header-left">
           <button
             aria-controls="bp-mobile-drawer"
             aria-expanded={isMenuOpen}
-            aria-label="Open menu"
-            className="header-icon-btn mobile-menu-trigger"
+            aria-label="Open navigation menu"
+            className="vy-icon-btn vy-menu-btn"
             onClick={() => setIsMenuOpen(true)}
             type="button"
           >
             <MenuIcon />
           </button>
 
-          <nav aria-label="Main navigation" className="primary-nav">
-            <Link
-              aria-current={isShopActive ? 'page' : undefined}
-              to="/shop"
-            >
-              SHOP
+          <nav aria-label="Main navigation" className="vy-primary-nav">
+            <Link aria-current={isShopActive ? 'page' : undefined} to="/shop">
+              Shop
+            </Link>
+            <Link aria-current={isAdultsActive ? 'page' : undefined} to="/collections/adults">
+              Adults
+            </Link>
+            <Link aria-current={isKidsActive ? 'page' : undefined} to="/collections/kids">
+              Kids
             </Link>
           </nav>
         </div>
 
-        <Link aria-label="Brown Panda home" className="logo" to="/">
+        <Link aria-label="Brown Panda home" className="vy-logo" to="/">
           <img
             alt="Brown Panda"
-            height="465"
-            src="/images/brown-panda-logo-mark.png"
-            width="636"
+            className="vy-logo-img"
+            src="/images/brown-panda-logo.png"
           />
-          <span className="bp-logo-wordmark">Brown Panda</span>
         </Link>
 
-        <div className="header-tools">
+        <div className="vy-header-right">
           <button
             aria-label="Search collection"
-            className="header-icon-btn search-trigger"
+            className="vy-icon-btn vy-search-btn"
             onClick={() => setIsSearchOpen(true)}
             type="button"
           >
@@ -214,29 +220,14 @@ export default function Header() {
           </button>
 
           <Link
-            aria-current={pathname === '/wishlist' ? 'page' : undefined}
-            aria-label={`Wishlist, ${savedCount} saved ${savedCount === 1 ? 'item' : 'items'}`}
-            className="header-icon-btn saved-link"
-            to="/wishlist"
-          >
-            <WishlistIcon active={savedCount > 0} />
-            <span className="sr-only">Wishlist</span>
-            {savedCount > 0 ? (
-              <span className="header-count" data-saved-count="">
-                {savedCount}
-              </span>
-            ) : null}
-          </Link>
-
-          <Link
             aria-current={pathname === '/bag' ? 'page' : undefined}
             aria-label={`Shopping bag, ${bagCount} ${bagCount === 1 ? 'item' : 'items'}`}
-            className="header-icon-btn bag-link"
+            className="vy-icon-btn vy-bag-btn"
             to="/bag"
           >
             <BagIcon />
             <span className="sr-only">Shopping Bag</span>
-            <span className="header-count bag-count" data-bag-count="">
+            <span className="vy-bag-badge" data-bag-count="">
               {bagCount}
             </span>
           </Link>
@@ -250,15 +241,15 @@ export default function Header() {
           role="presentation"
         >
           <aside
-            aria-label="Mobile navigation"
+            aria-label="Site navigation"
             aria-modal="true"
-            className="bp-mobile-drawer"
+            className="bp-mobile-drawer vy-drawer"
             id="bp-mobile-drawer"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
           >
             <div className="bp-drawer-header">
-              <span className="eyebrow">Menu</span>
+              <span className="vy-eyebrow">Brown Panda · Directory</span>
               <button
                 aria-label="Close menu"
                 className="bp-drawer-close"
@@ -269,9 +260,9 @@ export default function Header() {
               </button>
             </div>
 
-            <nav aria-label="Mobile menu links" className="bp-drawer-nav">
+            <nav aria-label="Drawer links" className="bp-drawer-nav">
               <Link className="bp-drawer-link bp-drawer-link--primary" to="/shop">
-                SHOP ALL
+                Shop All Styles
               </Link>
               <div className="bp-drawer-group">
                 <p className="bp-drawer-label">Collections</p>
@@ -284,6 +275,23 @@ export default function Header() {
                   </Link>
                 ))}
               </div>
+
+              <div className="bp-drawer-group">
+                <p className="bp-drawer-label">Client Care</p>
+                <Link className="bp-drawer-link" to="/track-order">
+                  Track Order
+                </Link>
+                <Link className="bp-drawer-link" to="/size-guide">
+                  Size Guide
+                </Link>
+                <Link className="bp-drawer-link" to="/shipping">
+                  Shipping &amp; Delivery
+                </Link>
+                <Link className="bp-drawer-link" to="/contact">
+                  Contact Us
+                </Link>
+              </div>
+
               <div className="bp-drawer-group bp-drawer-utilities">
                 <Link className="bp-drawer-link bp-drawer-utility" to="/wishlist">
                   <span>Wishlist</span>
@@ -308,14 +316,14 @@ export default function Header() {
           <div
             aria-label="Search Brown Panda"
             aria-modal="true"
-            className="bp-search-modal"
+            className="bp-search-modal vy-search-modal"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
           >
             <div className="dialog-top">
               <div>
-                <p className="eyebrow">Search</p>
-                <h2>Find your style</h2>
+                <p className="vy-eyebrow">Search Archive</p>
+                <h2 className="vy-modal-title">Find your piece</h2>
               </div>
               <button
                 aria-label="Close search"
@@ -327,10 +335,7 @@ export default function Header() {
               </button>
             </div>
 
-            <form
-              className="search-field"
-              onSubmit={(e) => e.preventDefault()}
-            >
+            <form className="search-field" onSubmit={(e) => e.preventDefault()}>
               <label className="sr-only" htmlFor="bp-search-input">
                 Search products and collections
               </label>
